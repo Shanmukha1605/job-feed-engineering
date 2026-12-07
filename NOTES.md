@@ -1,0 +1,7 @@
+# Notes
+- **Broke:** `normalize_city` looked up aliases case-sensitively ("bangalore" missed); `min_years` took the LAST number, so "0-2 yrs" -> 2 and "1-3 years" -> 3 and freshers vanished; `dedupe` compared raw strings so case/spacing/city-alias copies slipped through.
+- **Changed:** alias lookup lowercased; `min_years` takes the lowest number (`min`, so even "3-1 years" -> 1); dedupe key is lower-cased company+title+normalised city (so Delhi == New Delhi), plus canonical URL, merged transitively with union-find.
+- **Found beyond the tests:** that key also merges posts with *different* experience (e.g. "Fresher" vs "3-5 years"), and keeping the first copy dropped a fresher post in 12 groups. Now the copy with the lowest min years wins (fresher feed: 176 jobs from 325 raw records after deduplication (231 unique jobs total)).
+- **Added:** `search()` (cleans, filters city/title case-insensitively, newest first); FastAPI `GET /jobs?city=&q=&fresher_only=` returning a plain JSON list (+ `/docs`); dedupe also treats URLs equal after stripping utm_/fbclid/gclid; None-safe helpers; `tests/test_search.py`. Original tests untouched.
+- **Threw away:** putting experience in the dedupe key (the tests' dicts have no such field, so it would KeyError). Also no DB, auth or Docker: the JSON file is enough for this task.
+- **Could not / did not:** "Remote" is its own city (not matched by city=Pune); `.title()` can mangle odd names; no pagination; unknown cities return []. Not deployed from my side yet.
