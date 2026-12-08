@@ -5,18 +5,33 @@
 
 **GitHub Repository:** https://github.com/Shanmukha1605/job-feed-engineering
 
-A fresher-focused job discovery platform with a FastAPI backend and responsive frontend.
+A fresher-focused job discovery platform built to help users explore entry-level job opportunities through search and city filtering.
 
 ## Features
 
 - Fresher-friendly job listings
 - Search jobs by title
 - Filter jobs by city
-- City alias normalization
+- Case-insensitive city alias normalization
 - Duplicate job detection
 - Newest-first sorting
 - REST API using FastAPI
 - Responsive user interface
+- Loading and empty states
+
+## Screenshots
+
+### Homepage
+![Pehla Kadam Homepage](docs/homepage.png)
+
+### Job Search and City Filtering
+![Search Results](docs/search-results.png)
+
+### Backend API Response
+![API Response](docs/api-response.png)
+
+### Automated Test Results
+![Test Results](docs/test-results.png)
 
 ## Tech Stack
 
@@ -30,8 +45,9 @@ A fresher-focused job discovery platform with a FastAPI backend and responsive f
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
 
 pip install -r requirements.txt
 python -m uvicorn app:app --reload
@@ -60,6 +76,10 @@ python -m pytest -q
 
 **Verified result:** 15 tests passed.
 
+## Dataset
+
+The dataset contains fictional sample job listings used to demonstrate search, filtering and deduplication. Application URLs are placeholders, not real job vacancies.
+
 ## Deployment
 
 Hosted on Render:
@@ -77,7 +97,3 @@ Start command:
 ```bash
 uvicorn app:app --host 0.0.0.0 --port $PORT
 ```
-
-## Dataset Note
-
-The included dataset contains fictional sample job listings for demonstrating search, filtering and deduplication. Example application URLs are placeholders, not real job vacancies.
