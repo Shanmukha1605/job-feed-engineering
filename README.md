@@ -1,5 +1,52 @@
 # Pehla Kadam Job Feed
+# Pehla Kadam – Fresher Job Discovery Platform
 
+**Live Demo:** https://job-feed-engineering.onrender.com/
+
+**GitHub Repository:** https://github.com/Shanmukha1605/job-feed-engineering
+
+A fresher-focused job discovery platform with a FastAPI backend and responsive frontend.
+
+## Features
+
+- Fresher-friendly job listings
+- Search jobs by title
+- Filter jobs by city
+- Duplicate job detection
+- REST API using FastAPI
+- Responsive user interface
+
+## Tech Stack
+
+- Python
+- FastAPI
+- HTML, CSS and JavaScript
+- JSON dataset
+- Pytest
+
+## Run Locally
+
+```bash
+pip install -r requirements.txt
+uvicorn app:app --reload
+```
+
+Open http://127.0.0.1:8000/
+
+## API
+
+- `GET /jobs` – List fresher jobs
+- `GET /jobs?city=Pune` – Filter by city
+- `GET /jobs?q=analyst` – Search by job title
+- `GET /docs` – Swagger API documentation
+
+## Testing
+
+```bash
+python -m pytest -q
+```
+
+**Test Result:** 15 passed.
 Fixed `jobfeed/feed.py` (the 3 failing tests pass, tests untouched), added `search()`, a small API and a mobile-first page.
 
 ## Run locally
