@@ -1,4 +1,4 @@
-# Pehla Kadam Job Feed
+
 # Pehla Kadam – Fresher Job Discovery Platform
 
 **Live Demo:** https://job-feed-engineering.onrender.com/
@@ -12,7 +12,9 @@ A fresher-focused job discovery platform with a FastAPI backend and responsive f
 - Fresher-friendly job listings
 - Search jobs by title
 - Filter jobs by city
+- City alias normalization
 - Duplicate job detection
+- Newest-first sorting
 - REST API using FastAPI
 - Responsive user interface
 
@@ -27,44 +29,55 @@ A fresher-focused job discovery platform with a FastAPI backend and responsive f
 ## Run Locally
 
 ```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+
 pip install -r requirements.txt
-uvicorn app:app --reload
+python -m uvicorn app:app --reload
 ```
 
 Open http://127.0.0.1:8000/
 
-## API
+## API Endpoints
 
-- `GET /jobs` – List fresher jobs
-- `GET /jobs?city=Pune` – Filter by city
-- `GET /jobs?q=analyst` – Search by job title
-- `GET /docs` – Swagger API documentation
+| Endpoint | Description |
+|---|---|
+| `GET /jobs` | List fresher-friendly jobs |
+| `GET /jobs?city=Pune` | Filter by city |
+| `GET /jobs?q=analyst` | Search by job title |
+| `GET /jobs?city=Pune&q=analyst` | Combine filters |
+| `GET /jobs?fresher_only=false` | Include all experience levels |
+| `GET /docs` | Interactive Swagger documentation |
 
 ## Testing
+
+Run:
 
 ```bash
 python -m pytest -q
 ```
 
-**Test Result:** 15 passed.
-Fixed `jobfeed/feed.py` (the 3 failing tests pass, tests untouched), added `search()`, a small API and a mobile-first page.
+**Verified result:** 15 tests passed.
 
-## Run locally
+## Deployment
+
+Hosted on Render:
+
+https://job-feed-engineering.onrender.com/
+
+Build command:
+
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q
-uvicorn app:app --reload
 ```
-Open http://127.0.0.1:8000 for the page, `/jobs` for the API, `/docs` for interactive API docs.
 
-## Search API
-`GET /jobs?city=Pune&q=analyst` returns a JSON list, newest first, fresher posts only by default.
-- `city`: aliases work and case is ignored (`bangalore` finds Bengaluru)
-- `q`: case-insensitive text in the job title
-- `fresher_only=false`: include all experience levels
-- Total count is in the `X-Total-Count` response header
+Start command:
 
-## Deploy (Render / Railway)
-Build: `pip install -r requirements.txt`   Start: `uvicorn app:app --host 0.0.0.0 --port $PORT`
+```bash
+uvicorn app:app --host 0.0.0.0 --port $PORT
+```
+
+## Dataset Note
+
+The included dataset contains fictional sample job listings for demonstrating search, filtering and deduplication. Example application URLs are placeholders, not real job vacancies.
